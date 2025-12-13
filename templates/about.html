@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 text-center pirate-title">О авторе</h1>
+        <p class="lead text-center">Информация о создателе сайта</p>
+    </div>
+</div>
+
+
+<div class="row">
+        <div class="col-md-4 mb-4">
+        <figure class="figure">
+            <img src="{{ url_for('static', filename='images/Автор.JPG') }}" 
+                 class="figure-img img-fluid rounded" 
+                 alt="Фото автора курсовой работы">
+            <figcaption class="figure-caption text-center">
+                Автор курсовой работы
+            </figcaption>
+        </figure>
+    </div>
+    
+    <div class="col-md-8">
+        <h2>Основная информация</h2>
+        
+        <ul class="list-group mb-4">
+            <li class="list-group-item">
+                <strong>Имя:</strong> Федяева Алёна
+            </li>
+            <li class="list-group-item">
+                <strong>Группа:</strong> ИСТб-25-2
+            </li>
+        </ul>
+        
+        <h3>Почему выбрала эту тему?</h3>
+        <p>
+            Я выбрала тему "Пираты Карибского моря", потому что 
+            это одна из моих любимых серий фильмов. Мне нравится атмосфера приключений, 
+            пиратский романтизм и запоминающиеся персонажи. 
+            Я хотела создать сайт, посвященный этому
+            удивительному миру.
+        </p>
+        
+        <h3>Любимый персонаж/фильм</h3>
+        <p>
+            Мой любимый персонаж - Джек Воробей, потому что 
+            его харизма, хитрость и необычная манера поведения делают его уникальным. 
+            Из фильмов серии мне больше всего нравится первый фильм "Проклятие Черной Жемчужины".</p>
+        
+        <div class="alert alert-info mt-4">
+            <h4 class="alert-heading">О курсовой работе</h4>
+            <p>
+                Этот сайт создан в рамках курсовой работы по дисциплине Введение в Веб-программирование. 
+                Сайт разработан с использованием Flask и Bootstrap, содержит информацию о персонажах 
+                серии фильмов "Пираты Карибского моря".
+            </p>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="bi bi-house"></i> Вернуться на главную
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

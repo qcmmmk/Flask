@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 text-center pirate-title">Глоссарий</h1>
+        <p class="lead text-center">Термины и понятия о пиратах Карибского моря</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <figure class="figure">
+            <img src="{{ url_for('static', filename='images/корабль.jpg') }}" 
+                 class="figure-img img-fluid rounded" 
+                 alt="Пиратский корабль в море - символ эпохи пиратов Карибского моря">
+            <figcaption class="figure-caption">
+                Пиратские корабли - символ эпохи пиратов Карибского моря
+            </figcaption>
+        </figure>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <dl class="row">
+            <dt class="col-sm-3">
+                <!-- всплывающая подсказка -->
+                <span data-bs-toggle="tooltip" 
+                      data-bs-placement="top" 
+                      title="Легендарный пиратский корабль">
+                    Черная Жемчужина
+                </span>
+            </dt>
+            <dd class="col-sm-9">
+                Легендарный пиратский корабль, капитан которого - <a href="{{ url_for('jack') }}">Джек Воробей</a>. 
+                Считается самым быстрым кораблем в Карибском море.
+            </dd>
+            
+            <dt class="col-sm-3">
+                <span data-bs-toggle="tooltip" 
+                      data-bs-placement="top" 
+                      title="Корабль-призрак, собирающий души утонувших">
+                    Летучий Голландец
+                </span>
+            </dt>
+            <dd class="col-sm-9">
+                Легендарный корабль-призрак, капитан которого - <a href="{{ url_for('davy') }}">Дейви Джонс</a>. 
+                Собирает души утонувших моряков и может погружаться под воду.
+            </dd>
+            
+            <dt class="col-sm-3">
+                <span data-bs-toggle="tooltip" 
+                      data-bs-placement="top" 
+                      title="Свод правил и законов пиратов">
+                    Пиратский кодекс
+                </span>
+            </dt>
+            <dd class="col-sm-9">
+                Свод правил и законов, которыми руководствуются пираты. 
+                Хранится в сундуке и используется для разрешения споров между пиратами.
+            </dd>
+            
+            <dt class="col-sm-3">
+                <span data-bs-toggle="tooltip" 
+                      data-bs-placement="top" 
+                      title="Гигантское морское чудовище">
+                    Кракен
+                </span>
+            </dt>
+            <dd class="col-sm-9">
+                Гигантское морское чудовище с множеством щупалец, подчиняющееся Дейви Джонсу. 
+                Одно из самых опасных существ в Карибском море.
+            </dd>
+            
+            <dt class="col-sm-3">
+                <span data-bs-toggle="tooltip" 
+                      data-bs-placement="top" 
+                      title="Проклятие, превращающее пиратов в скелетов">
+                    Проклятие ацтеков
+                </span>
+            </dt>
+            <dd class="col-sm-9">
+                Проклятие, наложенное на золото ацтеков. Те, кто украл золото, 
+                превращаются в скелетов при лунном свете. Сюжет первого фильма серии.
+            </dd>
+            
+            <dt class="col-sm-3">
+                <span data-bs-toggle="tooltip" 
+                      data-bs-placement="top" 
+                      title="Богиня моря в мифологии пиратов">
+                    Калипсо
+                </span>
+            </dt>
+            <dd class="col-sm-9">
+                Богиня моря, которая когда-то была возлюбленной Дейви Джонса. 
+                Была заточена пиратами в человеческом облике.
+            </dd>
+            
+            <dt class="col-sm-3">
+                <span data-bs-toggle="tooltip" 
+                      data-bs-placement="top" 
+                      title="Магический компас, указывающий на желания">
+                    Компас Джека
+                </span>
+            </dt>
+            <dd class="col-sm-9">
+                Магический компас <a href="{{ url_for('jack') }}">Джека Воробья</a>, который не показывает на север, 
+                а указывает на то, чего его владелец больше всего желает.
+            </dd>
+            
+            <dt class="col-sm-3">
+                <span data-bs-toggle="tooltip" 
+                      data-bs-placement="top" 
+                      title="Организация пиратских капитанов">
+                    Братство пиратов
+                </span>
+            </dt>
+            <dd class="col-sm-9">
+                Организация девяти пиратских лордов, которые собираются для решения важных вопросов. 
+                Каждый лорд представляет один из морей мира.
+            </dd>
+        </dl>
+        
+        <div class="alert alert-info mt-4">
+            <p class="mb-0">
+                Хотите узнать больше о пиратах? Посетите 
+                <a href="https://ru.wikipedia.org/wiki/Пиратство" target="_blank" class="alert-link">
+                    статью о пиратстве на Wikipedia
+                </a>
+            </p>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="bi bi-house"></i> Вернуться на главную
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Скрипт для инициализации тултипов -->
+<script>
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+</script>
+{% endblock %}

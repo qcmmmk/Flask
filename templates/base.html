@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title }} - Пираты Карибского моря{% endblock %}</title>
+    
+    <!-- стили Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="bi bi-ship"></i> Пираты Карибского моря
+            </a>
+            
+            <!-- Кнопка для мобильного меню -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Список пунктов меню -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Главная страница -->
+                    <li class="nav-item">
+                        <a class="nav-link {% if page_title == 'Главная' %}active{% endif %}" href="{{ url_for('index') }}">
+                            Главная
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if page_title == 'Джек Воробей' %}active{% endif %}" href="{{ url_for('jack') }}">
+                            Джек Воробей
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if page_title == 'Гектор Барбосса' %}active{% endif %}" href="{{ url_for('barbossa') }}">
+                            Барбосса
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if page_title == 'Дейви Джонс' %}active{% endif %}" href="{{ url_for('davy') }}">
+                            Дейви Джонс
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if page_title == 'Глоссарий' %}active{% endif %}" href="{{ url_for('glossary') }}">
+                            Глоссарий
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if page_title == 'О авторе' %}active{% endif %}" href="{{ url_for('about') }}">
+                            О авторе
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!--Footer -->
+    <footer class="bg-dark text-light text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Пираты Карибского моря.</p>
+            <p class="mb-0 mt-2">
+                <a href="https://ru.wikipedia.org/wiki/Пираты_Карибского_моря_(серия_фильмов)" target="_blank" class="text-light">
+                    Узнать больше о серии фильмов
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript нужен для работы виджетов -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+

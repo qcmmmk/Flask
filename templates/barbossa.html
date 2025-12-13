@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 text-center pirate-title">Гектор Барбосса</h1>
+        <p class="lead text-center">Опытный пират и капитан</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>Основная информация</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item">
+                <strong>Полное имя:</strong> Гектор Барбосса
+            </li>
+            <li class="list-group-item">
+                <strong>Корабль:</strong> Черная Жемчужина (бывший капитан)
+            </li>
+            <li class="list-group-item">
+                <strong>Актер:</strong> Джеффри Раш
+            </li>
+            <li class="list-group-item">
+                <strong>Особенности:</strong> Попугай, опытный тактик, умение вести переговоры
+            </li>
+        </ul>
+        
+        <h3>Характер</h3>
+        <p>
+            Гектор Барбосса - один из самых опытных и хитрых пиратов Карибского моря. 
+            Он известен своим умением планировать наперед и вести сложные переговоры. 
+            Барбосса начинал как первый помощник Джека Воробья, но затем устроил мятеж 
+            и стал капитаном Черной Жемчужины.
+        </p>
+        <p>
+            Несмотря на свою хитрость, Барбосса часто демонстрирует кодекс чести пиратов. 
+            Он уважает традиции и имеет глубокое понимание пиратской культуры. 
+            Его фирменная черта - попугай, который всегда сидит на его плече.
+        </p>
+        
+        <div class="alert alert-secondary mt-4">
+            <p class="mb-0">
+                Также интересны: 
+                <a href="{{ url_for('jack') }}">Джек Воробей</a> - капитан Черной Жемчужины, 
+                <a href="{{ url_for('davy') }}">Дейви Джонс</a> - капитан Летучего Голландца, 
+                или вернуться на <a href="{{ url_for('index') }}">главную страницу</a>.
+            </p>
+        </div>
+        
+        <p>
+            <a href="https://ru.wikipedia.org/wiki/Гектор_Барбосса" target="_blank" class="btn btn-outline-primary">
+                <i class="bi bi-box-arrow-up-right"></i> Больше информации на Wikipedia
+            </a>
+        </p>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <figure class="figure">
+            <img src="{{ url_for('static', filename='images/БАРБАРОССА.jpg') }}" 
+                 class="figure-img img-fluid rounded" 
+                 alt="Гектор Барбосса с попугаем на плече и в пиратском наряде">
+            <figcaption class="figure-caption text-center">
+                Гектор Барбосса - опытный пират и бывший капитан Черной Жемчужины
+            </figcaption>
+        </figure>
+        
+        <!-- Кнопка для модального окна -->
+        <div class="text-center">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#barbossaModal">
+                <i class="bi bi-info-circle"></i> Интересные факты о Барбоссе
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal fade" id="barbossaModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Интересные факты о Барбоссе</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li>Барбосса был первым помощником Джека Воробья до мятежа</li>
+                    <li>Его попугай - постоянный спутник и символ персонажа</li>
+                    <li>Барбосса известен своей любовью к яблокам</li>
+                    <li>Он один из немногих пиратов, кто понимает древние пиратские кодексы</li>
+                    <li>Барбосса появляется в четырех из пяти фильмов серии</li>
+                    <li>Его персонаж эволюционирует от антагониста к союзнику</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

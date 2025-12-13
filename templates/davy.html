@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 text-center pirate-title">Дейви Джонс</h1>
+        <p class="lead text-center">Капитан Летучего Голландца</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <figure class="figure">
+            <img src="{{ url_for('static', filename='images/ДЖОНС.jpg') }}" 
+                 class="figure-img img-fluid rounded" 
+                 alt="Дейви Джонс с щупальцами вместо бороды и в образе капитана Летучего Голландца">
+            <figcaption class="figure-caption text-center">
+                Дейви Джонс - мистический капитан Летучего Голландца
+            </figcaption>
+        </figure>
+        
+        <div class="text-center">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#davyModal">
+                <i class="bi bi-info-circle"></i> Интересные факты о Дейви Джонсе
+            </button>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <h2>Основная информация</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item">
+                <strong>Полное имя:</strong> Дейви Джонс
+            </li>
+            <li class="list-group-item">
+                <strong>Корабль:</strong> Летучий Голландец
+            </li>
+            <li class="list-group-item">
+                <strong>Актер:</strong> Билл Найи (с помощью motion capture)
+            </li>
+            <li class="list-group-item">
+                <strong>Особенности:</strong> Щупальца вместо бороды, способность управлять морскими чудовищами
+            </li>
+        </ul>
+        
+        <h3>Характер</h3>
+        <p>
+            Дейви Джонс - один из самых мистических и зловещих персонажей серии. 
+            Он капитан легендарного корабля Летучий Голландец, который собирает души 
+            утонувших моряков. Его внешность с щупальцами вместо бороды делает его 
+            одним из самых запоминающихся злодеев в истории кино.
+        </p>
+        <p>
+            Дейви Джонс когда-то был влюблен в богиню Калипсо, но после предательства 
+            вырезал свое сердце и спрятал его в сундуке. Тот, кто владеет сердцем, 
+            может контролировать Дейви Джонса и его корабль.
+        </p>
+        
+        <div class="alert alert-secondary mt-4">
+            <p class="mb-0">
+                Также интересны: 
+                <a href="{{ url_for('jack') }}">Джек Воробей</a> - капитан Черной Жемчужины, 
+                <a href="{{ url_for('barbossa') }}">Барбосса</a> - опытный пират, 
+                или вернуться на <a href="{{ url_for('index') }}">главную страницу</a>.
+            </p>
+        </div>
+        
+        <p>
+            <a href="https://ru.wikipedia.org/wiki/Дейви_Джонс_(Пираты_Карибского_моря)" target="_blank" class="btn btn-outline-primary">
+                <i class="bi bi-box-arrow-up-right"></i> Больше информации на Wikipedia
+            </a>
+        </p>
+    </div>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal fade" id="davyModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Интересные факты о Дейви Джонсе</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li>Дейви Джонс основан на легенде о реальном морском персонаже</li>
+                    <li>Его щупальца были созданы с помощью компьютерной графики и motion capture</li>
+                    <li>Летучий Голландец - легендарный корабль-призрак из морского фольклора</li>
+                    <li>Сердце Дейви Джонса - ключевой элемент сюжета второго и третьего фильмов</li>
+                    <li>Билл Найи использовал motion capture для создания персонажа</li>
+                    <li>Дейви Джонс может управлять морскими чудовищами, включая Кракена</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

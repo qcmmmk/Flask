@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 text-center pirate-title">Пираты Карибского моря</h1>
+        <p class="lead text-center">Откройте для себя мир легендарных пиратов и их приключений</p>
+    </div>
+</div>
+
+<!-- Карусель -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div id="pirateCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#pirateCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#pirateCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#pirateCarousel" data-bs-slide-to="2"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{{ url_for('static', filename='images/ДжекКарусель.jpg') }}" 
+                         class="d-block w-100 carousel-image" 
+                         alt="Джек Воробей - капитан Черной Жемчужины, главный герой серии фильмов">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Джек Воробей</h5>
+                        <p>Легендарный капитан и самый хитрый пират Карибского моря</p>
+                    </div>
+                </div>
+                
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/БарбароссаКарусель') }}" 
+                         class="d-block w-100 carousel-image" 
+                         alt="Гектор Барбосса - бывший капитан Черной Жемчужины, опытный пират">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Гектор Барбосса</h5>
+                        <p>Опытный пират и бывший капитан Черной Жемчужины</p>
+                    </div>
+                </div>
+                
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/ДжонсКарусель.jpg') }}" 
+                         class="d-block w-100 carousel-image" 
+                         alt="Дейви Джонс - капитан Летучего Голландца, мистический персонаж">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Дейви Джонс</h5>
+                        <p>Капитан Летучего Голландца и хранитель душ утонувших моряков</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#pirateCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#pirateCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 pirate-card">
+            <img src="{{ url_for('static', filename='images/ДжекКарт.jpg') }}" 
+                 class="card-img-top" 
+                 alt="Джек Воробей в характерной шляпе и с саблей">
+            <div class="card-body">
+                <h5 class="card-title">Джек Воробей</h5>
+                <p class="card-text">
+                    Капитан Джек Воробей - самый известный пират Карибского моря. 
+                    Известен своей хитростью, необычной манерой речи и любовью к рому. 
+
+                    <a href="{{ url_for('jack') }}">Узнать больше о Джеке Воробье</a>
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="https://ru.wikipedia.org/wiki/Джек_Воробей" target="_blank" class="btn btn-primary btn-sm">
+                    Подробнее на Wikipedia
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 pirate-card">
+            <img src="{{ url_for('static', filename='images/БарбКарт') }}" 
+                 class="card-img-top" 
+                 alt="Гектор Барбосса с попугаем и саблей">
+            <div class="card-body">
+                <h5 class="card-title">Гектор Барбосса</h5>
+                <p class="card-text">
+                    Гектор Барбосса - опытный пират, бывший капитан Черной Жемчужины. 
+                    Известен своим попугаем и умением вести переговоры. 
+
+                    <a href="{{ url_for('barbossa') }}">Узнать больше о Барбоссе</a>
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="https://ru.wikipedia.org/wiki/Гектор_Барбосса" target="_blank" class="btn btn-primary btn-sm">
+                    Подробнее на Wikipedia
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 pirate-card">
+            <img src="{{ url_for('static', filename='images/ДжонсКарт.jpg') }}" 
+                 class="card-img-top" 
+                 alt="Дейви Джонс с щупальцами вместо бороды">
+            <div class="card-body">
+                <h5 class="card-title">Дейви Джонс</h5>
+                <p class="card-text">
+                    Дейви Джонс - мистический капитан Летучего Голландца. 
+                    Известен своей внешностью с щупальцами и способностью управлять морскими чудовищами.
+
+                    <a href="{{ url_for('davy') }}">Узнать больше о Дейви Джонсе</a>
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="https://ru.wikipedia.org/wiki/Дейви_Джонс_(Пираты_Карибского_моря)" target="_blank" class="btn btn-primary btn-sm">
+                    Подробнее на Wikipedia
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h4 class="alert-heading">Интересный факт!</h4>
+            <p>
+                Серия фильмов "Пираты Карибского моря" основана на одноименном аттракционе в парках Disney. 
+                Первый фильм вышел в 2003 году и стал одним из самых успешных приключенческих фильмов.
+            </p>
+            <hr>
+            <p class="mb-0">
+                Хотите узнать больше терминов? Посетите 
+                <a href="{{ url_for('glossary') }}" class="alert-link">глоссарий</a>!
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
